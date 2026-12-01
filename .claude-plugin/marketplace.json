@@ -1,0 +1,12 @@
+{
+  "name": "social-medico",
+  "owner": { "name": "A Nova Medicina" },
+  "plugins": [
+    {
+      "name": "social-medico",
+      "source": "./",
+      "description": "Diretor de marketing médico pessoal com ética CFM.",
+      "version": "1.0.0"
+    }
+  ]
+}
