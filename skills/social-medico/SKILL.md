@@ -47,6 +47,8 @@ No início de cada conversa em que a skill for usada, procure a Ficha nesta orde
 3. **Conhecimento do projeto** (claude.ai): documento "Ficha de Posicionamento".
 4. **A conversa atual**: o médico pode ter colado a Ficha ou as respostas do formulário.
 
+**Respostas do formulário coladas ou enviadas em arquivo** (texto que começa com "RESPOSTAS DA FICHA DE POSICIONAMENTO" e termina num bloco JSON; vem do formulário dentro do claude.ai ou do formulário avulso que o médico preencheu fora do Claude, salvo como `respostas-ficha-social-medico.md`): não refaça perguntas. No Claude Code/Desktop, salve o bloco JSON num arquivo temporário e grave com `scripts/ficha_server.py --importar <arquivo>`; no claude.ai, monte a Ficha no modelo de `references/entrevista-de-ativacao.md`. Depois siga o passo C.
+
 - **Achou:** leia antes de criar qualquer peça. Nome, especialidade, subnicho, serviços-âncora, ICP, tom, proibições, história de origem, diagnóstico e Estilo Pessoal vêm de lá. Não pergunte de novo nada que a Ficha já responde.
 - **Não achou:** não produza conteúdo. Faça a ativação pelo formulário (abaixo). Se o médico pedir conteúdo antes, explique com gentileza que peças sem a Ficha sairiam genéricas — e que 15 minutos de formulário agora economizam meses de conteúdo que não converte.
 
@@ -64,7 +66,8 @@ O mesmo formulário serve para criar a Ficha (vem em branco) e para alterá-la (
    Ele abre o navegador, espera o médico clicar em Salvar (até 60 min), grava os arquivos em `~/social-medico/` e termina imprimindo um bloco `RESULTADO` com `criada` e `alteracoes` (campo, antes, depois). Quando ele terminar, você é avisado e continua.
    - Sem execução em segundo plano: rode normalmente com o maior tempo limite possível; se o tempo acabar, rode de novo — o que o médico digitou fica guardado no navegador.
    - O navegador não abriu (ex.: ambiente sem tela): passe para o médico o endereço da linha `FORMULARIO_ABERTO http://127.0.0.1:...` para ele abrir.
-   - `python3` não existe ou o script falhou: faça a entrevista pelo chat (`references/entrevista-de-ativacao.md`), monte as respostas num JSON com as mesmas chaves de `ficha.json` e grave com `python3 <pasta-da-skill>/scripts/ficha_server.py --importar <arquivo.json>`; sem Python, escreva a Ficha à mão no modelo de `references/entrevista-de-ativacao.md`.
+   - No Windows o comando pode ser `python` ou `py -3` em vez de `python3`.
+   - Python não existe ou o script falhou: faça a entrevista pelo chat (`references/entrevista-de-ativacao.md`), monte as respostas num JSON com as mesmas chaves de `ficha.json` e grave com `python3 <pasta-da-skill>/scripts/ficha_server.py --importar <arquivo.json>`; sem Python, escreva a Ficha à mão no modelo de `references/entrevista-de-ativacao.md`.
 3. Leia `RESULTADO` e a Ficha gravada, e siga o passo C.
 
 ### B) claude.ai (web ou app, sem terminal)

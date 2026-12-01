@@ -48,6 +48,10 @@ A Ficha fica salva em `~/social-medico/` (pasta `social-medico` na sua pasta pes
 
 Para receber o arquivo, deixe ligada a **criação de arquivos** nas Configurações do Claude.
 
+### Formulário avulso (para enviar ao médico)
+
+O arquivo [`dist/Ficha-Social-Medico-para-preencher.html`](dist/Ficha-Social-Medico-para-preencher.html) é o mesmo formulário, para abrir com dois cliques no navegador, sem instalar nada. No final, o médico baixa as respostas (`respostas-ficha-social-medico.md`) ou copia o texto. É só colar ou enviar esse texto numa conversa com a skill instalada: o Claude monta a Ficha sem refazer as perguntas.
+
 ## Atualizar suas informações
 
 É só pedir, por exemplo:
