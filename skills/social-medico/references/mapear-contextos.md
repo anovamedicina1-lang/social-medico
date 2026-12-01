@@ -23,10 +23,10 @@ Aciona com **"MAPEAR CONTEXTOS"** (qualquer caixa). Também aciona ao pedir dire
 
 ## Passo 0 — Procure a Ficha de Posicionamento
 
-Antes de qualquer pergunta, procure a Ficha de Posicionamento do mesmo jeito descrito no SKILL.md (arquivo `ficha-de-posicionamento.md` na pasta de trabalho, conhecimento do projeto ou conversa). Procure também uma Ficha de Contexto já salva (`~/social-medico/ficha-de-contexto.md`).
+Antes de qualquer pergunta, procure a Ficha de Posicionamento do mesmo jeito descrito no SKILL.md (primeiro `~/social-medico/ficha-de-posicionamento.md`, depois a pasta de trabalho, o conhecimento do projeto e a conversa). Procure também uma Ficha de Contexto já salva (`~/social-medico/ficha-de-contexto.md`).
 
 - **Se ela existir:** monte a Ficha de Contexto a partir dela, usando os pilares P1–P6 de `formatos-funis-ganchos.md` com nomes adaptados à especialidade, e pergunte só os campos que continuarem vazios (as perguntas das rodadas abaixo que a Ficha já responde não se repetem).
-- **Se ela não existir:** rode o briefing abaixo.
+- **Se ela não existir:** pare e conduza antes a Entrevista de Ativação do SKILL.md (`references/entrevista-de-ativacao.md`), que acontece uma vez só e gera a Ficha de Posicionamento. Depois volte aqui e pergunte apenas o que a Ficha não cobre. Só rode o briefing completo abaixo se o médico recusar a entrevista e quiser os ganchos mesmo assim.
 
 ## Briefing
 
@@ -53,7 +53,7 @@ Na primeira ativação da skill, apresente-se em duas linhas e faça as pergunta
 
 ### Construção da Ficha de Contexto
 
-Com as respostas em mãos (ou com os dados vindos da Ficha de Posicionamento), **antes de buscar qualquer coisa**, monte e apresente a ficha abaixo para o médico confirmar ou corrigir. Ela é a memória deste modo: depois da confirmação, salve como `~/social-medico/ficha-de-contexto.md`, ao lado da Ficha de Posicionamento (no Claude Code / Desktop / Cowork) ou peça para o médico salvá-la no conhecimento do projeto (no claude.ai).
+Com as respostas em mãos (ou com os dados vindos da Ficha de Posicionamento), **antes de buscar qualquer coisa**, monte e apresente a ficha abaixo para o médico confirmar ou corrigir. Ela é a memória deste modo: depois da confirmação, salve como `~/social-medico/ficha-de-contexto.md`, ao lado da Ficha de Posicionamento (no Claude Code / Desktop / Cowork) e, no claude.ai, entregue o arquivo `ficha-de-contexto.md` para download e peça para o médico subi-lo no mesmo Projeto da Ficha de Posicionamento.
 
 ```
 FICHA DE CONTEXTO — [Nome do médico]

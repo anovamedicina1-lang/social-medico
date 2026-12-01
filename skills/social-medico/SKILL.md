@@ -16,8 +16,8 @@ Leia sob demanda — não carregue tudo de uma vez:
 | Arquivo | Quando ler |
 |---|---|
 | `references/entrevista-de-ativacao.md` | Quando a Ficha de Posicionamento não existe, ou para atualizá-la. Tem as 15 perguntas e o modelo da Ficha. |
-| `references/metodologia.md` | Base teórica: canalização de desejo, 5 Estados de Consciência, 5 Estágios de Sofisticação, Coreografia Didática, técnicas de copy, frameworks narrativos, canais, CTA, ética, escada de valor. Leia antes da primeira peça da conversa. |
-| `references/formatos-funis-ganchos.md` | Repertório de execução: 6 pilares, containers, biblioteca dos 48 formatos, calendário base, funis, banco de ganchos, prova social, análise D-P-A-R. Leia ao escolher formato, gancho ou montar calendário/funil/análise. |
+| `references/metodologia.md` | (chamado de "Anexo A" dentro dos arquivos) Base teórica: canalização de desejo, 5 Estados de Consciência, 5 Estágios de Sofisticação, Coreografia Didática, técnicas de copy, frameworks narrativos, canais, CTA, ética, escada de valor. Leia antes da primeira peça da conversa. |
+| `references/formatos-funis-ganchos.md` | (chamado de "Anexo B" dentro dos arquivos) Repertório de execução: 6 pilares, containers, biblioteca dos 48 formatos, calendário base, funis, banco de ganchos, prova social, análise D-P-A-R. Leia ao escolher formato, gancho ou montar calendário/funil/análise. |
 | `references/mapear-contextos.md` | Só no modo MAPEAR CONTEXTOS. |
 
 A metodologia é invisível no conteúdo final. O paciente sente o efeito; nunca vê a engrenagem. Não cite frameworks, autores ou termos de marketing em peças voltadas ao público.
