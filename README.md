@@ -40,7 +40,14 @@ Ou, se preferir os comandos:
 Responda com calma — a qualidade de todo o conteúdo depende dessas respostas. **A entrevista acontece uma vez só.** Depois disso, toda conversa já usa a sua Ficha.
 
 - **No Claude Code / Claude Desktop / Cowork**, a Ficha é salva em `~/social-medico/ficha-de-posicionamento.md` (pasta `social-medico` na sua pasta pessoal). Assim a skill acha a Ficha em **qualquer conversa**, sem precisar refazer a entrevista.
-- **No claude.ai**, o Claude não guarda arquivos entre conversas: crie um Projeto, salve a Ficha no conhecimento do projeto e use o Social Médico dentro dele (ou cole a Ficha no começo da conversa).
+- **No claude.ai**, ao final da entrevista o Claude te entrega o arquivo `ficha-de-posicionamento.md` para baixar. Depois:
+  1. Crie um Projeto no Claude (ex.: "Social Médico").
+  2. Em **Conhecimento do projeto**, faça upload do arquivo.
+  3. Converse sempre dentro desse Projeto — a Ficha fica salva ali.
+
+  Para receber o arquivo, deixe ligada a **criação de arquivos** nas Configurações do Claude.
+
+Em qualquer ambiente, você sempre recebe uma cópia do arquivo da Ficha quando ela é criada ou atualizada.
 
 ## Atualizar suas informações
 
@@ -51,7 +58,7 @@ Não precisa refazer a entrevista. É só falar o que mudou, por exemplo:
 - "Não quero mais que você use a palavra Y."
 - "Me mostra minha Ficha."
 
-O Claude muda só aquela informação, mostra o antes e o depois e registra a data no histórico da Ficha.
+O Claude muda só aquela informação, mostra o antes e o depois, registra a data no histórico e te entrega o arquivo atualizado. No claude.ai, apague o arquivo antigo do Projeto e suba o novo.
 
 ## No dia a dia
 

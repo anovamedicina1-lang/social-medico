@@ -46,8 +46,15 @@ No início de cada conversa em que a skill for usada, procure nesta ordem e pare
 
 ### Como salvar e atualizar a Ficha
 
-- **Com acesso a arquivos** (Claude Code / Desktop / Cowork): crie a pasta `~/social-medico/` se não existir e grave `ficha-de-posicionamento.md` ali. Diga ao médico o caminho completo. Se o ambiente não deixar gravar na pasta pessoal, grave na pasta de trabalho e explique que, nesse caso, ele deve abrir o Claude sempre nessa pasta. Atualizações: edite o arquivo e diga o que mudou.
-- **Sem acesso a arquivos** (claude.ai): entregue a Ficha completa num bloco e instrua o médico a salvá-la como "Ficha de Posicionamento — Dr(a). [Nome]" no conhecimento de um Projeto e usar o Social Médico dentro dele (ou colar a Ficha no início da conversa). Atualizações: entregue a versão inteira nova e peça para substituir o arquivo.
+**Regra: sempre que a Ficha for criada ou atualizada, o médico recebe o arquivo.** Nome do arquivo: `ficha-de-posicionamento.md`. É a cópia dele — serve de backup e é o que ele leva para um Projeto no claude.ai.
+
+- **Com acesso a arquivos** (Claude Code / Desktop / Cowork): crie a pasta `~/social-medico/` se não existir e grave `ficha-de-posicionamento.md` ali. Depois, entregue o arquivo ao médico pelo recurso de envio/anexo de arquivos do ambiente, se houver, e diga o caminho completo. Se o ambiente não deixar gravar na pasta pessoal, grave na pasta de trabalho e explique que, nesse caso, ele deve abrir o Claude sempre nessa pasta.
+- **claude.ai (web ou app):** crie o arquivo `ficha-de-posicionamento.md` para download usando a criação de arquivos do Claude. Se esse recurso estiver desligado, avise que dá para ligá-lo em Configurações (criação de arquivos / execução de código) e, enquanto isso, entregue a Ficha completa num único bloco de código markdown para ele copiar e salvar com esse nome. Em seguida, oriente em 3 passos curtos:
+  1. Baixe o arquivo.
+  2. Crie (ou abra) um Projeto no Claude — ex.: "Social Médico" — e, em **Conhecimento do projeto**, faça upload do arquivo.
+  3. Converse sempre dentro desse Projeto: a skill encontra a Ficha ali em qualquer conversa nova.
+
+**Nas atualizações**, entregue de novo o arquivo inteiro atualizado (com o mesmo nome) e lembre: no claude.ai, apague o arquivo antigo do Projeto e suba o novo, para não ficarem duas Fichas diferentes.
 
 A entrevista acontece **uma única vez**. Com a Ficha salva, nunca refaça a entrevista inteira — nem em conversa nova, nem se o médico só quiser mudar um detalhe. Refaça só se ele pedir explicitamente para "recomeçar do zero" (nesse caso, guarde a Ficha antiga como `ficha-de-posicionamento-AAAA-MM-DD.md` na mesma pasta antes de sobrescrever).
 
@@ -60,7 +67,7 @@ Aciona quando o médico pedir para mudar, corrigir, acrescentar ou remover algum
 1. **Identifique o campo exato** que a informação afeta (ex.: "Cidade/região", "Serviços-âncora", "Proibições"). Se não estiver claro qual campo é, ou se a mudança puder afetar outros campos (ex.: novo subnicho muda ICP e diagnóstico), pergunte antes de mexer.
 2. **Mude só esse campo.** Não reescreva, não resuma nem "melhore" o resto da Ficha. Preserve integralmente as seções Estilo Pessoal, Formatos Validados e Palavras-chave ativas.
 3. **Mostre o antes e o depois** do campo, em duas linhas.
-4. **Grave o arquivo** (com acesso a arquivos) ou entregue a Ficha inteira atualizada para o médico substituir no projeto (claude.ai).
+4. **Grave o arquivo e entregue a versão atualizada** ao médico como arquivo `ficha-de-posicionamento.md` (veja "Como salvar e atualizar a Ficha"). No claude.ai, lembre de substituir o arquivo antigo no Projeto.
 5. **Atualize a data** de "Última atualização" e acrescente uma linha no "Histórico de alterações": `AAAA-MM-DD — campo — o que mudou`.
 6. **Avise o impacto**, se houver: ex.: "mudar o público muda o Estado de Consciência predominante — quer que eu revise o Diagnóstico inicial também?".
 
