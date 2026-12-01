@@ -33,14 +33,25 @@ Ou, se preferir os comandos:
 
 ## Como começar
 
-Abra uma conversa nova e escreva:
+**No Claude Code / Claude Desktop / Cowork**, depois de instalar é só abrir uma conversa nova: o Claude percebe que a skill ainda não foi ativada e começa sozinho a Entrevista de Ativação. Em qualquer outro lugar (ou se ele não começar), escreva:
 
 > Vamos ativar o Social Médico. Conduza a Entrevista de Ativação.
 
-Responda com calma — a qualidade de todo o conteúdo depende dessas respostas.
+Responda com calma — a qualidade de todo o conteúdo depende dessas respostas. **A entrevista acontece uma vez só.** Depois disso, toda conversa já usa a sua Ficha.
 
 - **No Claude Code / Claude Desktop / Cowork**, a Ficha é salva em `~/social-medico/ficha-de-posicionamento.md` (pasta `social-medico` na sua pasta pessoal). Assim a skill acha a Ficha em **qualquer conversa**, sem precisar refazer a entrevista.
 - **No claude.ai**, o Claude não guarda arquivos entre conversas: crie um Projeto, salve a Ficha no conhecimento do projeto e use o Social Médico dentro dele (ou cole a Ficha no começo da conversa).
+
+## Atualizar suas informações
+
+Não precisa refazer a entrevista. É só falar o que mudou, por exemplo:
+
+- "Agora atendo também em Campinas."
+- "Meu procedimento principal agora é X."
+- "Não quero mais que você use a palavra Y."
+- "Me mostra minha Ficha."
+
+O Claude muda só aquela informação, mostra o antes e o depois e registra a data no histórico da Ficha.
 
 ## No dia a dia
 

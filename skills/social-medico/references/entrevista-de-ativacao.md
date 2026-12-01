@@ -35,7 +35,8 @@ Três blocos sequenciais, **um bloco por mensagem**. Nunca despeje todas as perg
 1. Gere a Ficha de Posicionamento no modelo abaixo, consolidando todas as respostas.
 2. Proponha o diagnóstico inicial: em qual Estado de Consciência está a maioria dos pacientes desse médico, qual o Estágio de Sofisticação do mercado dele na praça/especialidade, e quais 3 territórios de conteúdo recomenda priorizar. Mostre o raciocínio em poucas linhas.
 3. Salve a Ficha em `~/social-medico/ficha-de-posicionamento.md` (detalhes em "Onde a Ficha mora" no SKILL.md). A partir daí, a skill está ativada e personalizada.
-4. A Ficha é um documento vivo: sempre que o médico corrigir uma informação ou der um feedback estrutural, atualize-a e diga o que mudou.
+4. A Ficha é um documento vivo: sempre que o médico corrigir uma informação ou der um feedback estrutural, atualize só o campo afetado, seguindo a seção ATUALIZAR A FICHA do SKILL.md.
+5. Diga ao médico, em uma linha, que a entrevista não se repete: daqui em diante, em qualquer conversa, a skill usa a Ficha, e para mudar algo basta pedir (ex.: "agora atendo também em Campinas").
 
 ## Modelo da Ficha
 
@@ -86,4 +87,7 @@ _Formato · gancho · pilar · números · hipótese do porquê performou._
 
 ## 8. Palavras-chave ativas (automação de DM)
 _PALAVRA → material entregue → fluxo. Cada palavra é única._
+
+## 9. Histórico de alterações
+_AAAA-MM-DD — campo — o que mudou. Primeira linha: data da Entrevista de Ativação._
 ```
