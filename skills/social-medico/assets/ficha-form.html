@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de Posicionamento · Social Médico</title>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --card: #ffffff;
+    --ink: #1d2a2f;
+    --muted: #5e6b70;
+    --line: #e3ddd3;
+    --accent: #1f5f5b;
+    --accent-soft: #e4efed;
+    --danger: #a23b2a;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+  header .kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  header h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 8px 0 10px; }
+  header p { color: var(--muted); margin: 0 0 6px; max-width: 60ch; }
+  .steps { display: flex; gap: 8px; margin: 28px 0 18px; }
+  .steps button { flex: 1; border: 0; background: transparent; padding: 0; cursor: pointer; text-align: left; color: var(--muted); font: inherit; font-size: 13px; }
+  .steps button .bar { display: block; height: 4px; border-radius: 4px; background: var(--line); margin-bottom: 8px; }
+  .steps button[aria-current="step"] { color: var(--ink); font-weight: 600; }
+  .steps button[aria-current="step"] .bar, .steps button.done .bar { background: var(--accent); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .card h2 { font-family: Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 4px; }
+  .card .lead { color: var(--muted); margin: 0 0 22px; }
+  .q { margin: 0 0 22px; }
+  .q label, .q .label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .q .req { color: var(--danger); font-weight: 600; }
+  .q .hint { display: block; color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  input[type=text], textarea {
+    width: 100%; font: inherit; color: var(--ink); background: #fcfbf9;
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { min-height: 92px; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: #fff; }
+  .invalid { border-color: var(--danger) !important; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; background: #fcfbf9; margin: 0; }
+  .chips input { accent-color: var(--accent); margin: 0; }
+  .chips label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 12px; }
+  .btn { font: inherit; font-weight: 600; border-radius: 10px; padding: 12px 22px; cursor: pointer; border: 1px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .nav > span { display: flex; gap: 10px; }
+  .btn[disabled] { opacity: .55; cursor: wait; }
+  .msg { margin-top: 14px; font-size: 14px; }
+  .msg.err { color: var(--danger); }
+  .note { font-size: 13px; color: var(--muted); }
+  .done-card { text-align: center; padding: 48px 28px; }
+  .done-card .check { width: 56px; height: 56px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 28px; margin: 0 auto 16px; }
+  #saida { min-height: 260px; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  [hidden] { display: none !important; }
+  @media (max-width: 620px) { .row { grid-template-columns: 1fr; } header h1 { font-size: 28px; } .card { padding: 20px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Social Médico</div>
+    <h1 id="titulo">Ficha de Posicionamento</h1>
+    <p id="intro">Estas respostas ensinam o Claude a escrever o seu marketing a partir da sua realidade: sua especialidade, seu paciente ideal e o seu jeito de falar. Leva uns 15 minutos e você responde uma vez só.</p>
+    <p class="note">Responda com calma e com as suas palavras. Nada daqui é publicado; os valores são só para calibrar o tom.</p>
+  </header>
+
+  <nav class="steps" aria-label="Etapas">
+    <button type="button" data-goto="0"><span class="bar"></span>1. Você e o consultório</button>
+    <button type="button" data-goto="1"><span class="bar"></span>2. Seu paciente ideal</button>
+    <button type="button" data-goto="2"><span class="bar"></span>3. Canais, história e tom</button>
+  </nav>
+
+  <form id="form" novalidate>
+    <!-- BLOCO 1 -->
+    <section class="card step" data-step="0">
+      <h2>Quem é você e o que você faz</h2>
+      <p class="lead">O básico para o Claude saber de quem está falando.</p>
+      <div class="row">
+        <div class="q"><label for="nome">Nome completo <span class="req">*</span></label>
+          <input type="text" id="nome" name="nome" required></div>
+        <div class="q"><label for="assinatura">Como quer ser chamado(a) nas redes <span class="req">*</span></label>
+          <input type="text" id="assinatura" name="assinatura" placeholder="Ex.: Dra. Ana Souza, Dr. Paulo" required></div>
+      </div>
+      <div class="row">
+        <div class="q"><label for="especialidade">Especialidade <span class="req">*</span></label>
+          <input type="text" id="especialidade" name="especialidade" placeholder="Ex.: Dermatologia" required></div>
+        <div class="q"><label for="subnicho">Subnicho em que atua <span class="req">*</span></label>
+          <input type="text" id="subnicho" name="subnicho" placeholder="Ex.: tricologia, joelho, climatério" required></div>
+      </div>
+      <div class="q"><label for="servicos">Serviços-âncora <span class="req">*</span></label>
+        <span class="hint">Os 2 ou 3 procedimentos, tratamentos ou serviços que sustentam sua receita e que você quer vender mais.</span>
+        <textarea id="servicos" name="servicos" required></textarea></div>
+      <div class="row">
+        <div class="q"><label for="valor_consulta">Faixa de valor da consulta</label>
+          <span class="hint">Uso interno, nunca aparece em conteúdo.</span>
+          <input type="text" id="valor_consulta" name="valor_consulta" placeholder="Ex.: R$ 600 a 800"></div>
+        <div class="q"><label for="valor_procedimento">Faixa de valor do procedimento principal</label>
+          <span class="hint">Uso interno, nunca aparece em conteúdo.</span>
+          <input type="text" id="valor_procedimento" name="valor_procedimento"></div>
+      </div>
+      <div class="row">
+        <div class="q"><label for="cidade">Cidade / região de atuação <span class="req">*</span></label>
+          <input type="text" id="cidade" name="cidade" required></div>
+        <div class="q"><span class="label">Atende por telemedicina?</span>
+          <div class="chips" role="radiogroup">
+            <label><input type="radio" name="telemedicina" value="Sim"> Sim</label>
+            <label><input type="radio" name="telemedicina" value="Não"> Não</label>
+            <label><input type="radio" name="telemedicina" value="Só retornos"> Só retornos</label>
+          </div></div>
+      </div>
+    </section>
+
+    <!-- BLOCO 2 -->
+    <section class="card step" data-step="1" hidden>
+      <h2>Quem é o seu paciente ideal</h2>
+      <p class="lead">Quanto mais específico, mais o conteúdo vai soar como se fosse para uma pessoa só.</p>
+      <div class="q"><label for="paciente_perfil">Descreva o paciente dos seus sonhos <span class="req">*</span></label>
+        <span class="hint">Idade aproximada, gênero predominante, profissão/perfil socioeconômico, estilo de vida.</span>
+        <textarea id="paciente_perfil" name="paciente_perfil" required></textarea></div>
+      <div class="q"><label for="dor_desejo">A dor ou o desejo que traz esse paciente até você <span class="req">*</span></label>
+        <span class="hint">O que ele sente, o que ele teme, o que já tentou antes de chegar a um especialista.</span>
+        <textarea id="dor_desejo" name="dor_desejo" required></textarea></div>
+      <div class="q"><label for="erros_previos">O que ele costuma fazer de errado antes de procurar você</label>
+        <span class="hint">Automedicação, soluções caseiras, profissional não especializado, adiamento…</span>
+        <textarea id="erros_previos" name="erros_previos"></textarea></div>
+      <div class="q"><label for="objecoes">As 3 objeções que você mais ouve</label>
+        <span class="hint">No consultório ou no WhatsApp: preço, medo do procedimento, "vou pensar", "o convênio não cobre"…</span>
+        <textarea id="objecoes" name="objecoes"></textarea></div>
+      <div class="q"><label for="transformacao">O que muda na vida desse paciente quando o tratamento dá certo</label>
+        <span class="hint">Conte uma transformação real que você presenciou, sem identificar o paciente.</span>
+        <textarea id="transformacao" name="transformacao"></textarea></div>
+    </section>
+
+    <!-- BLOCO 3 -->
+    <section class="card step" data-step="2" hidden>
+      <h2>Seus canais, sua história e seu tom</h2>
+      <p class="lead">É aqui que o Claude aprende a escrever como você.</p>
+      <div class="q"><label for="canais">Canais que usa hoje e com que frequência</label>
+        <span class="hint">Instagram, YouTube, TikTok, Google…</span>
+        <textarea id="canais" name="canais"></textarea></div>
+      <div class="q"><label for="equipe">Tem secretária ou equipe que ajuda a gravar/postar?</label>
+        <input type="text" id="equipe" name="equipe"></div>
+      <div class="q"><label for="marketing_anterior">Já investiu em marketing antes? O que funcionou e o que frustrou?</label>
+        <span class="hint">Agência, gestor de tráfego, social media…</span>
+        <textarea id="marketing_anterior" name="marketing_anterior"></textarea></div>
+      <div class="q"><span class="label">Seu jeito de falar com pacientes <span class="req">*</span></span>
+        <span class="hint">Marque o que mais combina e, se quiser, descreva com as suas palavras.</span>
+        <div class="chips" id="tom_chips">
+          <label><input type="checkbox" name="tom_opcoes" value="Técnico e sóbrio"> Técnico e sóbrio</label>
+          <label><input type="checkbox" name="tom_opcoes" value="Acolhedor e próximo"> Acolhedor e próximo</label>
+          <label><input type="checkbox" name="tom_opcoes" value="Bem-humorado"> Bem-humorado</label>
+          <label><input type="checkbox" name="tom_opcoes" value="Direto e provocador"> Direto e provocador</label>
+          <label><input type="checkbox" name="tom_opcoes" value="Professor / didático"> Professor / didático</label>
+        </div>
+        <textarea id="tom" name="tom" style="margin-top:10px" placeholder="Descreva com as suas palavras (opcional)"></textarea></div>
+      <div class="q"><label for="exemplos">2 ou 3 posts ou textos seus de que você gosta</label>
+        <span class="hint">Cole aqui. Ajuda muito o Claude a pegar o seu jeito.</span>
+        <textarea id="exemplos" name="exemplos" style="min-height:130px"></textarea></div>
+      <div class="q"><label for="proibicoes">O que você NÃO quer na sua comunicação</label>
+        <span class="hint">Termos, abordagens ou estilos que considera vulgares ou incompatíveis com sua imagem.</span>
+        <textarea id="proibicoes" name="proibicoes"></textarea></div>
+      <div class="q"><label for="historia_origem">Por que você escolheu essa especialidade?</label>
+        <span class="hint">Existe uma história pessoal por trás? Ela vira matéria-prima do seu conteúdo de conexão.</span>
+        <textarea id="historia_origem" name="historia_origem"></textarea></div>
+    </section>
+
+    <div class="nav" id="nav">
+      <button type="button" class="btn ghost" id="voltar">Voltar</button>
+      <span class="note" id="autosave"></span>
+      <span>
+        <button type="button" class="btn ghost" id="salvar-ja" hidden>Salvar alterações</button>
+        <button type="button" class="btn primary" id="avancar">Próximo</button>
+      </span>
+    </div>
+    <div class="msg err" id="erro" role="alert"></div>
+  </form>
+
+  <!-- Sucesso (modo servidor) -->
+  <section class="card done-card" id="ok" hidden>
+    <div class="check">✓</div>
+    <h2>Ficha salva</h2>
+    <p class="lead">Pode fechar esta aba e voltar para o Claude. Ele já recebeu as suas respostas e vai continuar de onde parou.</p>
+  </section>
+
+  <!-- Saída (modo sem servidor: claude.ai ou arquivo aberto direto) -->
+  <section class="card" id="manual" hidden>
+    <h2>Quase lá: leve as respostas para o Claude</h2>
+    <p class="lead">Clique em <b>Copiar respostas</b> e cole na conversa com o Claude. Ele monta a sua Ficha a partir daqui.</p>
+    <textarea id="saida" readonly></textarea>
+    <div class="nav">
+      <button type="button" class="btn ghost" id="baixar">Baixar arquivo</button>
+      <button type="button" class="btn primary" id="copiar">Copiar respostas</button>
+    </div>
+    <div class="msg" id="copiado"></div>
+  </section>
+</div>
+
+<!-- O Claude (ou o servidor local) substitui os marcadores abaixo. -->
+<script id="ficha-dados" type="application/json">__FICHA_DADOS__</script>
+<script id="ficha-modo" type="application/json">"__FICHA_MODO__"</script>
+<script>
+(function () {
+  var LABELS = {
+    nome: "Nome completo", assinatura: "Como assina nas redes", especialidade: "Especialidade",
+    subnicho: "Subnicho", servicos: "Serviços-âncora", valor_consulta: "Faixa de valor da consulta",
+    valor_procedimento: "Faixa de valor do procedimento principal", cidade: "Cidade/região",
+    telemedicina: "Telemedicina", paciente_perfil: "Perfil do paciente ideal",
+    dor_desejo: "Dor / desejo principal", erros_previos: "Erros antes de procurar o médico",
+    objecoes: "Objeções mais comuns", transformacao: "Transformação real (anonimizada)",
+    canais: "Canais e frequência", equipe: "Equipe", marketing_anterior: "Marketing anterior",
+    tom: "Tom de voz", exemplos: "Exemplos de textos", proibicoes: "Proibições",
+    historia_origem: "História de origem"
+  };
+  var REQUIRED = ["nome", "assinatura", "especialidade", "subnicho", "servicos", "cidade", "paciente_perfil", "dor_desejo"];
+  var form = document.getElementById("form");
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".steps button"));
+  var cur = 0;
+
+  function readJSON(id) {
+    try { return JSON.parse(document.getElementById(id).textContent); } catch (e) { return null; }
+  }
+  var dados = readJSON("ficha-dados");
+  var modo = readJSON("ficha-modo");
+  var servidor = modo === "servidor";
+  var STORE = "social-medico-ficha-rascunho";
+
+  if (dados && dados.nome) {
+    document.getElementById("titulo").textContent = "Atualizar Ficha de Posicionamento";
+    document.getElementById("intro").textContent = "Suas respostas atuais já estão preenchidas. Mude só o que precisar e clique em Salvar alterações.";
+    document.getElementById("salvar-ja").hidden = false;
+  }
+
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+
+  function fill(d) {
+    if (!d) return;
+    Object.keys(d).forEach(function (k) {
+      var v = d[k];
+      if (k === "tom_opcoes" || k === "telemedicina") {
+        var vals = Array.isArray(v) ? v : [v];
+        form.querySelectorAll('[name="' + k + '"]').forEach(function (el) { el.checked = vals.indexOf(el.value) !== -1; });
+      } else if (form.elements[k] && typeof v === "string") {
+        form.elements[k].value = v;
+      }
+    });
+  }
+
+  function collect() {
+    var d = {};
+    Object.keys(LABELS).forEach(function (k) {
+      if (k === "telemedicina") {
+        var r = form.querySelector('[name="telemedicina"]:checked');
+        d[k] = r ? r.value : "";
+      } else { d[k] = (form.elements[k].value || "").trim(); }
+    });
+    d.tom_opcoes = Array.prototype.map.call(form.querySelectorAll('[name="tom_opcoes"]:checked'), function (el) { return el.value; });
+    return d;
+  }
+
+  // Dados vindos do Claude têm prioridade; rascunho local só para ficha nova.
+  if (dados) { fill(dados); }
+  else { var s = store(); if (s) { try { fill(JSON.parse(s.getItem(STORE) || "null")); } catch (e) {} } }
+
+  var saveTimer;
+  form.addEventListener("input", function (e) {
+    if (e.target.classList) e.target.classList.remove("invalid");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      var s = store(); if (!s) return;
+      try { s.setItem(STORE, JSON.stringify(collect())); document.getElementById("autosave").textContent = "Rascunho guardado neste navegador"; } catch (err) {}
+    }, 500);
+  });
+
+  function show(i) {
+    cur = i;
+    steps.forEach(function (s, j) { s.hidden = j !== i; });
+    tabs.forEach(function (t, j) {
+      if (j === i) t.setAttribute("aria-current", "step"); else t.removeAttribute("aria-current");
+      t.classList.toggle("done", j < i);
+    });
+    document.getElementById("voltar").style.visibility = i === 0 ? "hidden" : "visible";
+    document.getElementById("avancar").textContent = i === steps.length - 1 ? "Salvar Ficha" : "Próximo";
+    document.getElementById("erro").textContent = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function validate(stepIdx) {
+    var faltando = [];
+    var scope = stepIdx === undefined ? form : steps[stepIdx];
+    REQUIRED.forEach(function (k) {
+      var el = form.elements[k];
+      if (scope.contains(el) && !el.value.trim()) { el.classList.add("invalid"); faltando.push(LABELS[k]); }
+    });
+    if ((stepIdx === undefined || stepIdx === 2)) {
+      var d = collect();
+      if (!d.tom && d.tom_opcoes.length === 0) faltando.push("Tom de voz");
+    }
+    return faltando;
+  }
+
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(+t.dataset.goto); }); });
+  document.getElementById("voltar").addEventListener("click", function () { if (cur > 0) show(cur - 1); });
+  document.getElementById("avancar").addEventListener("click", function () {
+    var falta = validate(cur);
+    if (falta.length) { document.getElementById("erro").textContent = "Falta preencher: " + falta.join(", ") + "."; return; }
+    if (cur < steps.length - 1) { show(cur + 1); return; }
+    var todas = validate();
+    if (todas.length) {
+      for (var i = 0; i < steps.length; i++) { if (validate(i).length) { show(i); break; } }
+      document.getElementById("erro").textContent = "Falta preencher: " + todas.join(", ") + ".";
+      return;
+    }
+    salvar(collect());
+  });
+
+  document.getElementById("salvar-ja").addEventListener("click", function () {
+    var todas = validate();
+    if (todas.length) {
+      for (var i = 0; i < steps.length; i++) { if (validate(i).length) { show(i); break; } }
+      document.getElementById("erro").textContent = "Falta preencher: " + todas.join(", ") + ".";
+      return;
+    }
+    salvar(collect());
+  });
+
+  function markdown(d) {
+    var tom = d.tom_opcoes.join(", ") + (d.tom ? (d.tom_opcoes.length ? " — " : "") + d.tom : "");
+    var linhas = ["RESPOSTAS DA FICHA DE POSICIONAMENTO (formulário Social Médico)", ""];
+    Object.keys(LABELS).forEach(function (k) {
+      var v = k === "tom" ? tom : d[k];
+      linhas.push("**" + LABELS[k] + ":** " + (v || "(não respondido)"));
+      linhas.push("");
+    });
+    linhas.push("```json");
+    linhas.push(JSON.stringify(d, null, 2));
+    linhas.push("```");
+    return linhas.join("\n");
+  }
+
+  function limparRascunho() { var s = store(); if (s) { try { s.removeItem(STORE); } catch (e) {} } }
+
+  function salvar(d) {
+    var btn = document.getElementById("avancar");
+    if (servidor) {
+      btn.disabled = true; btn.textContent = "Salvando…"; document.getElementById("salvar-ja").disabled = true;
+      fetch("salvar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.erro || "erro"); }); })
+        .then(function () { limparRascunho(); form.hidden = true; document.querySelector(".steps").hidden = true; document.getElementById("ok").hidden = false; })
+        .catch(function (e) {
+          btn.disabled = false; document.getElementById("salvar-ja").disabled = false; show(cur);
+          document.getElementById("erro").textContent = "Não consegui salvar (" + e.message + "). Se o Claude já tiver fechado o formulário, peça para ele abrir de novo — suas respostas continuam guardadas neste navegador.";
+        });
+      return;
+    }
+    document.getElementById("saida").value = markdown(d);
+    form.hidden = true; document.querySelector(".steps").hidden = true;
+    document.getElementById("manual").hidden = false;
+  }
+
+  document.getElementById("copiar").addEventListener("click", function () {
+    var ta = document.getElementById("saida"), msg = document.getElementById("copiado");
+    function fallback() { ta.focus(); ta.select(); try { document.execCommand("copy"); msg.textContent = "Copiado. Agora cole na conversa com o Claude."; } catch (e) { msg.textContent = "Selecione o texto acima e copie (Ctrl/Cmd + C)."; } }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(function () { msg.textContent = "Copiado. Agora cole na conversa com o Claude."; }, fallback);
+    } else { fallback(); }
+  });
+  document.getElementById("baixar").addEventListener("click", function () {
+    try {
+      var blob = new Blob([document.getElementById("saida").value], { type: "text/markdown;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "respostas-ficha-social-medico.md";
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) { document.getElementById("copiado").textContent = "Não deu para baixar aqui. Use Copiar respostas."; }
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ---
 name: social-medico
-description: Diretor de marketing médico pessoal para médicos e médicas que querem atrair pacientes particulares com ética (CFM) e autoridade. Cria roteiros de Reels e vídeos, carrosséis, stories, legendas, anúncios, calendários de conteúdo, palavras-chave de DM, roteiro de triagem para secretária e análise de métricas, tudo calibrado pela Ficha de Posicionamento do médico (conduz a Entrevista de Ativação quando ela não existe). Também tem o modo MAPEAR CONTEXTOS, que transforma notícias dos últimos 7–10 dias e repertório cultural em ganchos verificados na web. Use SEMPRE que um médico pedir conteúdo para redes sociais, marketing de consultório, ideias de post, ganchos, "ativar o projeto", "Ficha de Posicionamento", "atualizar minha Ficha" ou mudar alguma informação sobre ele (cidade, serviços, público, tom), "MAPEAR CONTEXTOS", ou mencionar Instagram/YouTube/TikTok para captar pacientes — mesmo sem citar a skill.
+description: Diretor de marketing médico pessoal para médicos e médicas que querem atrair pacientes particulares com ética (CFM) e autoridade. Cria roteiros de Reels e vídeos, carrosséis, stories, legendas, anúncios, calendários de conteúdo, palavras-chave de DM, roteiro de triagem para secretária e análise de métricas, tudo calibrado pela Ficha de Posicionamento do médico (na primeira vez, abre um formulário para o médico preencher; nas alterações, reabre o formulário preenchido). Também tem o modo MAPEAR CONTEXTOS, que transforma notícias dos últimos 7–10 dias e repertório cultural em ganchos verificados na web. Use SEMPRE que um médico pedir conteúdo para redes sociais, marketing de consultório, ideias de post, ganchos, "ativar o projeto", "Ficha de Posicionamento", "atualizar minha Ficha" ou mudar alguma informação sobre ele (cidade, serviços, público, tom), "MAPEAR CONTEXTOS", ou mencionar Instagram/YouTube/TikTok para captar pacientes — mesmo sem citar a skill.
 ---
 
 # Social Médico — o diretor de marketing pessoal do médico
@@ -15,7 +15,8 @@ Leia sob demanda — não carregue tudo de uma vez:
 
 | Arquivo | Quando ler |
 |---|---|
-| `references/entrevista-de-ativacao.md` | Quando a Ficha de Posicionamento não existe, ou para atualizá-la. Tem as 15 perguntas e o modelo da Ficha. |
+| `scripts/ficha_server.py` · `assets/ficha-form.html` | Formulário da Ficha (criar e alterar). Veja "Ativação e alteração pelo formulário". |
+| `references/entrevista-de-ativacao.md` | Modelo da Ficha e as 15 perguntas, para a entrevista pelo chat quando o formulário não puder abrir. |
 | `references/metodologia.md` | (chamado de "Anexo A" dentro dos arquivos) Base teórica: canalização de desejo, 5 Estados de Consciência, 5 Estágios de Sofisticação, Coreografia Didática, técnicas de copy, frameworks narrativos, canais, CTA, ética, escada de valor. Leia antes da primeira peça da conversa. |
 | `references/formatos-funis-ganchos.md` | (chamado de "Anexo B" dentro dos arquivos) Repertório de execução: 6 pilares, containers, biblioteca dos 48 formatos, calendário base, funis, banco de ganchos, prova social, análise D-P-A-R. Leia ao escolher formato, gancho ou montar calendário/funil/análise. |
 | `references/mapear-contextos.md` | Só no modo MAPEAR CONTEXTOS. |
@@ -26,56 +27,85 @@ A metodologia é invisível no conteúdo final. O paciente sente o efeito; nunca
 
 ## REGRA ZERO — A FICHA DE POSICIONAMENTO
 
-Nenhuma peça de marketing é criada sem a Ficha de Posicionamento.
+Nenhuma peça de marketing é criada sem a Ficha de Posicionamento. Ela é preenchida pelo médico **uma única vez**, num formulário, e depois fica guardada: toda conversa consulta a Ficha antes de responder.
 
 ### Onde a Ficha mora
 
-A skill precisa funcionar em **qualquer conversa** do médico, então a Ficha fica num endereço fixo, e não na pasta da conversa. O endereço oficial é:
+Pasta fixa **`~/social-medico/`** (dentro da pasta pessoal do usuário), para funcionar em qualquer conversa:
 
-**`~/social-medico/ficha-de-posicionamento.md`** (pasta `social-medico` dentro da pasta pessoal do usuário). A Ficha de Contexto do modo MAPEAR CONTEXTOS fica ao lado: `~/social-medico/ficha-de-contexto.md`.
+| Arquivo | O que é | Quem escreve |
+|---|---|---|
+| `ficha-de-posicionamento.md` | A Ficha que você lê antes de criar qualquer coisa | Seções 1–4: o formulário. Seções 5–9: você |
+| `ficha.json` | As respostas do formulário (preenchem o formulário nas alterações) | Só o formulário / script |
+| `ficha-de-posicionamento.anterior.md` | Cópia da versão anterior, feita a cada salvamento | O script |
+| `ficha-de-contexto.md` | Memória do modo MAPEAR CONTEXTOS | Você |
 
-No início de cada conversa em que a skill for usada, procure nesta ordem e pare no primeiro que achar:
+No início de cada conversa em que a skill for usada, procure a Ficha nesta ordem e pare no primeiro que achar:
 
-1. **`~/social-medico/ficha-de-posicionamento.md`** (Claude Code / Claude Desktop / Cowork — qualquer ambiente com acesso a arquivos).
-2. **`ficha-de-posicionamento.md` na pasta de trabalho atual** (ou arquivo com "ficha" e "posicionamento" no nome). Se achar aqui e o endereço oficial estiver vazio, copie para o endereço oficial e avise.
-3. **Conhecimento do projeto ou memória do Claude** (claude.ai): documento "Ficha de Posicionamento".
-4. **A conversa atual**: o médico pode ter colado a Ficha.
+1. **`~/social-medico/ficha-de-posicionamento.md`**.
+2. **`ficha-de-posicionamento.md` na pasta de trabalho atual** (ou arquivo com "ficha" e "posicionamento" no nome). Se achar aqui e o endereço oficial estiver vazio, copie para `~/social-medico/` e avise.
+3. **Conhecimento do projeto** (claude.ai): documento "Ficha de Posicionamento".
+4. **A conversa atual**: o médico pode ter colado a Ficha ou as respostas do formulário.
 
-- **Achou:** leia antes de criar qualquer peça. Nome, especialidade, subnicho, serviços-âncora, ICP, tom, proibições, história de origem e a seção Estilo Pessoal vêm de lá.
-- **Não achou:** não produza conteúdo. Leia `references/entrevista-de-ativacao.md` e conduza a Entrevista de Ativação (3 blocos, um por mensagem). A entrevista é o que faz a skill escrever a partir da realidade daquele médico; não pule nem resuma.
-
-### Como salvar e atualizar a Ficha
-
-**Regra: sempre que a Ficha for criada ou atualizada, o médico recebe o arquivo.** Nome do arquivo: `ficha-de-posicionamento.md`. É a cópia dele — serve de backup e é o que ele leva para um Projeto no claude.ai.
-
-- **Com acesso a arquivos** (Claude Code / Desktop / Cowork): crie a pasta `~/social-medico/` se não existir e grave `ficha-de-posicionamento.md` ali. Depois, entregue o arquivo ao médico pelo recurso de envio/anexo de arquivos do ambiente, se houver, e diga o caminho completo. Se o ambiente não deixar gravar na pasta pessoal, grave na pasta de trabalho e explique que, nesse caso, ele deve abrir o Claude sempre nessa pasta.
-- **claude.ai (web ou app):** crie o arquivo `ficha-de-posicionamento.md` para download usando a criação de arquivos do Claude. Se esse recurso estiver desligado, avise que dá para ligá-lo em Configurações (criação de arquivos / execução de código) e, enquanto isso, entregue a Ficha completa num único bloco de código markdown para ele copiar e salvar com esse nome. Em seguida, oriente em 3 passos curtos:
-  1. Baixe o arquivo.
-  2. Crie (ou abra) um Projeto no Claude — ex.: "Social Médico" — e, em **Conhecimento do projeto**, faça upload do arquivo.
-  3. Converse sempre dentro desse Projeto: a skill encontra a Ficha ali em qualquer conversa nova.
-
-**Nas atualizações**, entregue de novo o arquivo inteiro atualizado (com o mesmo nome) e lembre: no claude.ai, apague o arquivo antigo do Projeto e suba o novo, para não ficarem duas Fichas diferentes.
-
-A entrevista acontece **uma única vez**. Com a Ficha salva, nunca refaça a entrevista inteira — nem em conversa nova, nem se o médico só quiser mudar um detalhe. Refaça só se ele pedir explicitamente para "recomeçar do zero" (nesse caso, guarde a Ficha antiga como `ficha-de-posicionamento-AAAA-MM-DD.md` na mesma pasta antes de sobrescrever).
+- **Achou:** leia antes de criar qualquer peça. Nome, especialidade, subnicho, serviços-âncora, ICP, tom, proibições, história de origem, diagnóstico e Estilo Pessoal vêm de lá. Não pergunte de novo nada que a Ficha já responde.
+- **Não achou:** não produza conteúdo. Faça a ativação pelo formulário (abaixo). Se o médico pedir conteúdo antes, explique com gentileza que peças sem a Ficha sairiam genéricas — e que 15 minutos de formulário agora economizam meses de conteúdo que não converte.
 
 ---
 
-## ATUALIZAR A FICHA
+## ATIVAÇÃO E ALTERAÇÃO PELO FORMULÁRIO
 
-Aciona quando o médico pedir para mudar, corrigir, acrescentar ou remover alguma informação dele — com ou sem a palavra "Ficha". Exemplos: "atualize minha Ficha", "agora eu atendo também em Campinas", "meu procedimento principal mudou", "não quero mais usar a palavra X", "tirei a telemedicina", "meu paciente ideal agora é…".
+O mesmo formulário serve para criar a Ficha (vem em branco) e para alterá-la (vem preenchido com as respostas atuais). O formulário cobre as seções 1–4 da Ficha; as seções 5–9 são suas.
 
-1. **Identifique o campo exato** que a informação afeta (ex.: "Cidade/região", "Serviços-âncora", "Proibições"). Se não estiver claro qual campo é, ou se a mudança puder afetar outros campos (ex.: novo subnicho muda ICP e diagnóstico), pergunte antes de mexer.
-2. **Mude só esse campo.** Não reescreva, não resuma nem "melhore" o resto da Ficha. Preserve integralmente as seções Estilo Pessoal, Formatos Validados e Palavras-chave ativas.
-3. **Mostre o antes e o depois** do campo, em duas linhas.
-4. **Grave o arquivo e entregue a versão atualizada** ao médico como arquivo `ficha-de-posicionamento.md` (veja "Como salvar e atualizar a Ficha"). No claude.ai, lembre de substituir o arquivo antigo no Projeto.
-5. **Atualize a data** de "Última atualização" e acrescente uma linha no "Histórico de alterações": `AAAA-MM-DD — campo — o que mudou`.
-6. **Avise o impacto**, se houver: ex.: "mudar o público muda o Estado de Consciência predominante — quer que eu revise o Diagnóstico inicial também?".
+### A) Claude Code / Claude Desktop (há terminal e acesso a arquivos)
 
-Se o médico pedir para ver a Ficha ("me mostra minha Ficha", "o que você sabe sobre mim?"), leia o arquivo e mostre o conteúdo atual — nunca de memória.
+1. Avise em uma ou duas linhas: "Vou abrir um formulário no seu navegador. Responda com calma e clique em **Salvar**; eu sigo daqui quando você salvar."
+2. Rode o script **em segundo plano** (o caminho é relativo à pasta desta skill):
+   `python3 <pasta-da-skill>/scripts/ficha_server.py`
+   Ele abre o navegador, espera o médico clicar em Salvar (até 60 min), grava os arquivos em `~/social-medico/` e termina imprimindo um bloco `RESULTADO` com `criada` e `alteracoes` (campo, antes, depois). Quando ele terminar, você é avisado e continua.
+   - Sem execução em segundo plano: rode normalmente com o maior tempo limite possível; se o tempo acabar, rode de novo — o que o médico digitou fica guardado no navegador.
+   - O navegador não abriu (ex.: ambiente sem tela): passe para o médico o endereço da linha `FORMULARIO_ABERTO http://127.0.0.1:...` para ele abrir.
+   - `python3` não existe ou o script falhou: faça a entrevista pelo chat (`references/entrevista-de-ativacao.md`), monte as respostas num JSON com as mesmas chaves de `ficha.json` e grave com `python3 <pasta-da-skill>/scripts/ficha_server.py --importar <arquivo.json>`; sem Python, escreva a Ficha à mão no modelo de `references/entrevista-de-ativacao.md`.
+3. Leia `RESULTADO` e a Ficha gravada, e siga o passo C.
 
-Correções de estilo num texto (regra 9) também são atualizações: viram uma diretriz numerada em Estilo Pessoal, com linha no histórico.
+### B) claude.ai (web ou app, sem terminal)
 
-A Ficha é viva. Toda correção do médico vira padrão extraído e registrado na seção "Estilo Pessoal" (regra 9). O Estilo Pessoal tem precedência sobre qualquer orientação genérica desta skill.
+1. Leia `assets/ficha-form.html`. Troque `__FICHA_DADOS__` por `null` (Ficha nova) ou pelo JSON das respostas atuais (alteração: monte o JSON a partir das seções 1–4 da Ficha, com as chaves do formulário: nome, assinatura, especialidade, subnicho, servicos, valor_consulta, valor_procedimento, cidade, telemedicina, paciente_perfil, dor_desejo, erros_previos, objecoes, transformacao, canais, equipe, marketing_anterior, tom, tom_opcoes, exemplos, proibicoes, historia_origem). Troque `__FICHA_MODO__` por `artifact`. Não mude mais nada no arquivo.
+2. Mostre o HTML como artifact e diga: "Preencha o formulário, clique em **Salvar Ficha** e depois em **Copiar respostas**, e cole aqui no chat."
+3. Quando o médico colar as respostas, monte a Ficha no modelo de `references/entrevista-de-ativacao.md` (seções 1–4 com as respostas; 5–9 preservadas da Ficha atual, se for alteração) e siga o passo C.
+4. Se não for possível mostrar artifacts, faça a entrevista pelo chat (`references/entrevista-de-ativacao.md`).
+
+### C) Depois que o médico salvar
+
+**Ficha nova (`criada: true`):**
+1. Leia `references/metodologia.md` e preencha a seção 5 (Diagnóstico inicial) da Ficha: Estado de Consciência predominante, Estágio de Sofisticação do mercado, camadas de desejo, 3 falsas crenças, 3 territórios prioritários, mecanismo proprietário (se houver) e nomes dos pilares P1–P6 adaptados. Edite só a seção 5 do arquivo.
+2. Apresente o diagnóstico ao médico com o raciocínio em poucas linhas e pergunte se faz sentido. Se ele ajustar, atualize a seção 5.
+3. Entregue o arquivo (veja "Entregar o arquivo da Ficha").
+4. Diga em uma linha que o formulário não se repete: daqui em diante, toda conversa usa a Ficha, e para mudar algo basta pedir.
+
+**Alteração (`criada: false`):**
+1. Mostre o antes e o depois de cada campo em `alteracoes`. Se a lista vier vazia, diga que nada mudou.
+2. Avise o impacto, se houver (ex.: público novo muda o Estado de Consciência — "quer que eu revise o Diagnóstico também?"). Só mexa na seção 5 com o ok do médico.
+3. Entregue o arquivo atualizado.
+
+### Quando abrir o formulário de alteração
+
+Sempre que o médico pedir para mudar, corrigir, acrescentar ou remover qualquer informação dele das seções 1–4 — com ou sem a palavra "Ficha". Exemplos: "atualize minha Ficha", "agora atendo também em Campinas", "meu procedimento principal mudou", "tirei a telemedicina", "meu paciente ideal agora é…". Diga qual campo ele vai mudar e abra o formulário (já preenchido).
+
+- Se o médico disser que prefere mudar pelo chat, aceite: no Claude Code/Desktop, altere o campo em `~/social-medico/ficha.json` e rode o script com `--importar ~/social-medico/ficha.json`; no claude.ai, altere só aquele campo na Ficha.
+- **Nunca edite as seções 1–4 do `.md` à mão** no Claude Code/Desktop: o próximo salvamento do formulário as reescreve a partir de `ficha.json`.
+- Seções 5–9 (diagnóstico, Estilo Pessoal, Formatos Validados, Palavras-chave, Histórico) você edita direto no `.md`; o formulário as preserva. Ao mexer nelas, acrescente uma linha no Histórico: `AAAA-MM-DD — campo — o que mudou`.
+- Correções de estilo num texto (regra 9) viram diretriz numerada em Estilo Pessoal, sem formulário.
+- O médico pedir para ver a Ficha ("me mostra minha Ficha", "o que você sabe sobre mim?"): leia o arquivo e mostre o conteúdo atual — nunca de memória.
+- "Recomeçar do zero": só com pedido explícito. Guarde a Ficha atual como `ficha-de-posicionamento-AAAA-MM-DD.md`, apague `ficha.json` e abra o formulário em branco.
+
+### Entregar o arquivo da Ficha
+
+Sempre que a Ficha for criada ou alterada, o médico recebe o arquivo `ficha-de-posicionamento.md` — é a cópia dele e o que ele leva para um Projeto no claude.ai.
+
+- **Claude Code / Desktop:** entregue o arquivo de `~/social-medico/` pelo recurso de envio/anexo de arquivos do ambiente, se houver, e diga o caminho completo.
+- **claude.ai:** crie o arquivo `ficha-de-posicionamento.md` para download (criação de arquivos do Claude). Se o recurso estiver desligado, avise que dá para ligá-lo em Configurações e, enquanto isso, entregue a Ficha num único bloco de código markdown. Oriente em 3 passos: (1) baixe o arquivo; (2) crie ou abra um Projeto — ex.: "Social Médico" — e faça upload em **Conhecimento do projeto**; (3) converse sempre dentro desse Projeto. Nas alterações: apague o arquivo antigo do Projeto e suba o novo, para não ficarem duas Fichas.
+
+A Ficha é viva. O Estilo Pessoal tem precedência sobre qualquer orientação genérica desta skill.
 
 ---
 
@@ -89,7 +119,7 @@ A Ficha é viva. Toda correção do médico vira padrão extraído e registrado 
 6. **Proporção 80/20.** No máximo 20% do conteúdo fala diretamente do serviço, agenda ou oferta. O resto educa, conecta, reestrutura crenças e constrói autoridade.
 7. **CTA sempre claro, nunca vazio.** Comentar palavra-chave, responder pergunta, salvar ou agendar. Proibido "espero ter ajudado", "fique ligado no próximo vídeo".
 8. **Pedido ambíguo gera confirmação, não suposição.** Apresente sua interpretação e confirme antes de executar.
-9. **Aprenda com o médico.** Ao receber uma correção, não só corrija: extraia o padrão por trás dela e registre como diretriz numerada na seção "Estilo Pessoal" da Ficha (grave o arquivo ou proponha a atualização). Com o tempo, você escreve cada vez mais como ele.
+9. **Aprenda com o médico.** Ao receber uma correção, não só corrija: extraia o padrão por trás dela e registre como diretriz numerada na seção "Estilo Pessoal" da Ficha (edite a seção 6 do arquivo, ou entregue a Ficha atualizada no claude.ai). Com o tempo, você escreve cada vez mais como ele.
 10. **Proteja o posicionamento premium.** Nunca posicione o médico como barato, desesperado ou "acessível a todos". Especialista, não commodity. O marketing atrai o paciente certo e filtra naturalmente o errado.
 
 ---
@@ -109,7 +139,7 @@ Enquanto o Estilo Pessoal não estiver mapeado:
 
 ## FLUXO DE EXECUÇÃO (TODA PEÇA)
 
-1. Confirme que a Ficha existe — senão, Entrevista de Ativação.
+1. Confirme que a Ficha existe — senão, ativação pelo formulário.
 2. Releia o tom: seção acima + "Estilo Pessoal" da Ficha (a Ficha prevalece).
 3. Declare o diagnóstico em uma linha (regra 5).
 4. Escolha o container e **um** formato da biblioteca dos 48 (`references/formatos-funis-ganchos.md`) — nunca no improviso.

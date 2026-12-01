@@ -2,7 +2,7 @@
 
 Skill para o Claude que funciona como o **diretor de marketing pessoal do médico**: cria roteiros de Reels, carrosséis, stories, anúncios, calendários e análises de métricas para atrair pacientes particulares, com ética médica (CFM) e na voz do próprio médico.
 
-Na primeira vez, o Claude conduz uma **Entrevista de Ativação** (15 perguntas em 3 blocos) e gera a sua **Ficha de Posicionamento**. Todo conteúdo depois disso sai calibrado para a sua especialidade e o seu paciente ideal.
+Na primeira vez, o Claude abre um **formulário** (15 perguntas em 3 etapas) e gera a sua **Ficha de Posicionamento**. Todo conteúdo depois disso sai calibrado para a sua especialidade e o seu paciente ideal.
 
 Inclui o modo **MAPEAR CONTEXTOS**: notícias dos últimos 7–10 dias e repertório cultural transformados em ganchos verificados na web.
 
@@ -33,32 +33,33 @@ Ou, se preferir os comandos:
 
 ## Como começar
 
-**No Claude Code / Claude Desktop / Cowork**, depois de instalar é só abrir uma conversa nova: o Claude percebe que a skill ainda não foi ativada e começa sozinho a Entrevista de Ativação. Em qualquer outro lugar (ou se ele não começar), escreva:
+Na primeira vez, o Claude abre um **formulário** para você preencher (uns 15 minutos). É ele que ensina o Claude a escrever a partir da sua realidade: especialidade, paciente ideal e o seu jeito de falar. **Você preenche uma vez só.**
 
-> Vamos ativar o Social Médico. Conduza a Entrevista de Ativação.
+**No Claude Code / Claude Desktop:** depois de instalar, abra uma conversa nova. O Claude percebe que a skill ainda não foi ativada e abre o formulário no seu navegador. Preencha e clique em **Salvar Ficha**: o Claude recebe as respostas na hora, monta o seu diagnóstico e segue. Se ele não abrir sozinho, escreva:
 
-Responda com calma — a qualidade de todo o conteúdo depende dessas respostas. **A entrevista acontece uma vez só.** Depois disso, toda conversa já usa a sua Ficha.
+> Vamos ativar o Social Médico.
 
-- **No Claude Code / Claude Desktop / Cowork**, a Ficha é salva em `~/social-medico/ficha-de-posicionamento.md` (pasta `social-medico` na sua pasta pessoal). Assim a skill acha a Ficha em **qualquer conversa**, sem precisar refazer a entrevista.
-- **No claude.ai**, ao final da entrevista o Claude te entrega o arquivo `ficha-de-posicionamento.md` para baixar. Depois:
-  1. Crie um Projeto no Claude (ex.: "Social Médico").
-  2. Em **Conhecimento do projeto**, faça upload do arquivo.
-  3. Converse sempre dentro desse Projeto — a Ficha fica salva ali.
+A Ficha fica salva em `~/social-medico/` (pasta `social-medico` na sua pasta pessoal) e toda conversa nova já usa ela. Você também recebe uma cópia do arquivo.
 
-  Para receber o arquivo, deixe ligada a **criação de arquivos** nas Configurações do Claude.
+**No claude.ai (site ou app):** escreva "Vamos ativar o Social Médico". O formulário aparece dentro da conversa. Preencha, clique em **Salvar Ficha**, depois em **Copiar respostas**, e cole no chat. O Claude te entrega o arquivo `ficha-de-posicionamento.md`. Depois:
+1. Crie um Projeto no Claude (ex.: "Social Médico").
+2. Em **Conhecimento do projeto**, faça upload do arquivo.
+3. Converse sempre dentro desse Projeto — a Ficha fica salva ali.
 
-Em qualquer ambiente, você sempre recebe uma cópia do arquivo da Ficha quando ela é criada ou atualizada.
+Para receber o arquivo, deixe ligada a **criação de arquivos** nas Configurações do Claude.
 
 ## Atualizar suas informações
 
-Não precisa refazer a entrevista. É só falar o que mudou, por exemplo:
+É só pedir, por exemplo:
 
 - "Agora atendo também em Campinas."
-- "Meu procedimento principal agora é X."
-- "Não quero mais que você use a palavra Y."
+- "Meu procedimento principal mudou."
+- "Quero atualizar minha Ficha."
 - "Me mostra minha Ficha."
 
-O Claude muda só aquela informação, mostra o antes e o depois, registra a data no histórico e te entrega o arquivo atualizado. No claude.ai, apague o arquivo antigo do Projeto e suba o novo.
+O Claude reabre o formulário **já preenchido** com as suas respostas. Você muda o que precisar e clica em **Salvar alterações**. Ele mostra o que mudou, avisa se isso afeta outras partes da estratégia e te entrega o arquivo atualizado (no claude.ai, troque o arquivo antigo do Projeto pelo novo).
+
+As regras de estilo que o Claude aprende com as suas correções ficam guardadas na Ficha e não se perdem quando você usa o formulário.
 
 ## No dia a dia
 

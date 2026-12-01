@@ -26,7 +26,7 @@ Aciona com **"MAPEAR CONTEXTOS"** (qualquer caixa). Também aciona ao pedir dire
 Antes de qualquer pergunta, procure a Ficha de Posicionamento do mesmo jeito descrito no SKILL.md (primeiro `~/social-medico/ficha-de-posicionamento.md`, depois a pasta de trabalho, o conhecimento do projeto e a conversa). Procure também uma Ficha de Contexto já salva (`~/social-medico/ficha-de-contexto.md`).
 
 - **Se ela existir:** monte a Ficha de Contexto a partir dela, usando os pilares P1–P6 de `formatos-funis-ganchos.md` com nomes adaptados à especialidade, e pergunte só os campos que continuarem vazios (as perguntas das rodadas abaixo que a Ficha já responde não se repetem).
-- **Se ela não existir:** pare e conduza antes a Entrevista de Ativação do SKILL.md (`references/entrevista-de-ativacao.md`), que acontece uma vez só e gera a Ficha de Posicionamento. Depois volte aqui e pergunte apenas o que a Ficha não cobre. Só rode o briefing completo abaixo se o médico recusar a entrevista e quiser os ganchos mesmo assim.
+- **Se ela não existir:** pare e faça antes a ativação pelo formulário do SKILL.md ("Ativação e alteração pelo formulário"), que acontece uma vez só e gera a Ficha de Posicionamento. Depois volte aqui e pergunte apenas o que a Ficha não cobre. Só rode o briefing completo abaixo se o médico recusar o formulário e quiser os ganchos mesmo assim.
 
 ## Briefing
 

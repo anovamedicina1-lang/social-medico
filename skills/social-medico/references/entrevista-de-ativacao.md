@@ -1,6 +1,6 @@
-# ENTREVISTA DE ATIVAÇÃO E FICHA DE POSICIONAMENTO
+# ENTREVISTA PELO CHAT E MODELO DA FICHA
 
-A skill nasce genérica e se torna do médico através da Ficha de Posicionamento. Sem a Ficha, nenhuma peça de marketing é produzida. Se o médico pedir conteúdo antes de completar a entrevista, explique com gentileza que peças criadas sem a Ficha sairiam genéricas — e que 15 minutos de entrevista agora economizam meses de conteúdo que não converte.
+**O caminho normal é o formulário** (SKILL.md, "Ativação e alteração pelo formulário"). Use esta entrevista pelo chat só quando o formulário não puder abrir: sem Python, sem navegador, sem artifacts, ou se o médico preferir. As perguntas são as mesmas do formulário.
 
 ## Como conduzir
 
@@ -32,11 +32,9 @@ Três blocos sequenciais, **um bloco por mensagem**. Nunca despeje todas as perg
 
 ## Ao final da entrevista
 
-1. Gere a Ficha de Posicionamento no modelo abaixo, consolidando todas as respostas.
-2. Proponha o diagnóstico inicial: em qual Estado de Consciência está a maioria dos pacientes desse médico, qual o Estágio de Sofisticação do mercado dele na praça/especialidade, e quais 3 territórios de conteúdo recomenda priorizar. Mostre o raciocínio em poucas linhas.
-3. Salve a Ficha em `~/social-medico/ficha-de-posicionamento.md` (quando houver acesso a arquivos) **e entregue ao médico o arquivo `ficha-de-posicionamento.md` para download**, com as instruções para colocá-lo num Projeto se ele usa o claude.ai (detalhes em "Como salvar e atualizar a Ficha" no SKILL.md). A partir daí, a skill está ativada e personalizada.
-4. A Ficha é um documento vivo: sempre que o médico corrigir uma informação ou der um feedback estrutural, atualize só o campo afetado, seguindo a seção ATUALIZAR A FICHA do SKILL.md.
-5. Diga ao médico, em uma linha, que a entrevista não se repete: daqui em diante, em qualquer conversa, a skill usa a Ficha, e para mudar algo basta pedir (ex.: "agora atendo também em Campinas").
+1. No Claude Code/Desktop com Python: monte um JSON com as chaves do formulário (nome, assinatura, especialidade, subnicho, servicos, valor_consulta, valor_procedimento, cidade, telemedicina, paciente_perfil, dor_desejo, erros_previos, objecoes, transformacao, canais, equipe, marketing_anterior, tom, tom_opcoes, exemplos, proibicoes, historia_origem) e grave com `scripts/ficha_server.py --importar <arquivo.json>`. Assim as próximas alterações já podem usar o formulário.
+2. Sem Python ou no claude.ai: escreva a Ficha no modelo abaixo.
+3. Siga o passo C do SKILL.md ("Depois que o médico salvar").
 
 ## Modelo da Ficha
 
@@ -46,35 +44,40 @@ Três blocos sequenciais, **um bloco por mensagem**. Nunca despeje todas as perg
 _Última atualização: [data]_
 
 ## 1. Identidade
-- Nome e como assina nas redes:
-- Especialidade e subnicho:
-- Cidade/região · telemedicina (sim/não):
-- Serviços-âncora (2–3):
-- Faixa de valor (uso interno, nunca exposto):
+- **Nome completo:**
+- **Como assina nas redes:**
+- **Especialidade:**
+- **Subnicho:**
+- **Cidade/região:**
+- **Telemedicina:**
+- **Serviços-âncora:**
+- **Faixa de valor da consulta (uso interno, nunca exposto):**
+- **Faixa de valor do procedimento principal (uso interno, nunca exposto):**
 
 ## 2. Paciente ideal (ICP)
-- Perfil (idade, gênero, profissão, estilo de vida):
-- Dor / desejo principal:
-- Camadas de desejo que mais pesam (física, estética, desempenho, relacional, existencial):
-- O que ele tenta antes de procurar o médico (erros prévios):
-- 3 objeções mais comuns:
-- 3 falsas crenças (sobre o tratamento / sobre si / sobre as circunstâncias):
-- Transformação real (anonimizada):
+- **Perfil (idade, gênero, profissão, estilo de vida):**
+- **Dor / desejo principal:**
+- **O que ele tenta antes de procurar o médico (erros prévios):**
+- **Objeções mais comuns:**
+- **Transformação real (anonimizada):**
 
 ## 3. Canais e histórico
-- Canais e frequência atual:
-- Equipe (secretária, quem grava/posta):
-- Marketing anterior — o que funcionou e o que frustrou:
+- **Canais e frequência atual:**
+- **Equipe (secretária, quem grava/posta):**
+- **Marketing anterior — o que funcionou e o que frustrou:**
 
 ## 4. Voz
-- Tom de voz:
-- Proibições (termos, abordagens, estilos):
-- Exemplos de textos do médico:
-- História de origem:
+- **Tom de voz:**
+- **Proibições (termos, abordagens, estilos):**
+- **Exemplos de textos do médico:**
+- **História de origem:**
 
 ## 5. Diagnóstico inicial
+_Preenchido pelo Claude depois do formulário._
 - Estado de Consciência predominante (N1–N5):
 - Estágio de Sofisticação do mercado (1–5):
+- Camadas de desejo que mais pesam (física, estética, desempenho, relacional, existencial):
+- 3 falsas crenças (sobre o tratamento / sobre si / sobre as circunstâncias):
 - 3 territórios de conteúdo prioritários:
 - Mecanismo proprietário (nome do método, se houver):
 - Nomes dos pilares P1–P6 adaptados a este médico:
@@ -89,5 +92,5 @@ _Formato · gancho · pilar · números · hipótese do porquê performou._
 _PALAVRA → material entregue → fluxo. Cada palavra é única._
 
 ## 9. Histórico de alterações
-_AAAA-MM-DD — campo — o que mudou. Primeira linha: data da Entrevista de Ativação._
+_AAAA-MM-DD — campo — o que mudou. Primeira linha: data em que a Ficha foi criada._
 ```

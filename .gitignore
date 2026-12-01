@@ -1,3 +1,4 @@
 .DS_Store
 ficha-de-posicionamento.md
 ficha-de-contexto.md
+__pycache__/
